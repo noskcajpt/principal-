@@ -1,286 +1,149 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grow Financially — NOSKCAJ</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOSKCAJ — Ebooks e branding</title>
+<meta name="description" content="O primeiro passo para mudar começa aqui. Ebooks e branding da NOSKCAJ.">
+<meta name="theme-color" content="#14092B">
+<meta property="og:title" content="NOSKCAJ">
+<meta property="og:description" content="O primeiro passo para mudar começa aqui.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#14092B;
+  --violet:#2E1065;
+  --violet-hi:#4C1D95;
+  --lilac:#C4B5FD;
+  --paper:#F5F3FF;
+  --muted:#A99CCB;
+  --green:#4ADE80;
+  --head:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --body:'Manrope','Segoe UI',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;display:flex;flex-direction:column;
+  background:
+    radial-gradient(60rem 28rem at 50% -8rem,rgba(76,29,149,.55),transparent 70%),
+    var(--ink);
+  color:var(--paper);font-family:var(--body);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:12px}
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);color:var(--ink);padding:8px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
 
-    <style>
-        /* ---------------------------------------------------- */
-        /* CORREÇÃO PARA SCROLL HORIZONTAL (BOX-SIZING) */
-        /* Garante que o padding não adicione largura extra. */
-        /* ---------------------------------------------------- */
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
+main{flex:1;width:100%;max-width:460px;margin:0 auto;padding:96px 20px 64px;display:flex;flex-direction:column;align-items:center}
 
-        /* ---------------------------------------------------- */
-        /* VARIÁVEIS DE CORES E FONTES DO DESIGN ORIGINAL */
-        /* ---------------------------------------------------- */
-        :root {
-            --color-dark-green: #3c3c3c; /* Fundo principal */
-            --color-text-light: #e0e0e0; /* Texto claro */
-            --color-text-heading: #f0f0f0; /* Títulos */
-            --color-gold: #2E1065; /* Nova cor principal NOSKCAJ */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;height:60px;display:flex;align-items:center;justify-content:center;background:rgba(20,9,43,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(196,181,253,.14)}
+h1{font-family:var(--head);font-weight:700;font-size:1.35rem;letter-spacing:.14em;margin:0}
+.tagline{margin:0;text-align:center;color:var(--muted);font-size:1.05rem;max-width:30ch}
 
-            --font-heading: 'Playfair Display', serif;
-            --font-body: 'Montserrat', sans-serif;
-        }
+/* Pesquisa */
+.search{position:relative;width:100%;margin:34px 0 18px}
+.search input{
+  width:100%;padding:14px 16px 14px 46px;border-radius:14px;
+  border:1px solid rgba(196,181,253,.28);background:rgba(46,16,101,.35);
+  color:var(--paper);font:500 1rem var(--body);
+}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--lilac);outline:none;box-shadow:0 0 0 3px rgba(196,181,253,.3)}
+.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted);pointer-events:none}
 
-        /* ---------------------------------------------------- */
-        /* ESTILOS GLOBAIS E BODY */
-        /* ---------------------------------------------------- */
-        body {
-            margin: 0;
-            background-color: var(--color-dark-green);
-            color: var(--color-text-light);
-            font-family: var(--font-body);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+/* Produtos */
+.list{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:14px}
+.card{
+  display:flex;align-items:center;gap:16px;width:100%;
+  padding:16px 18px;border-radius:16px;text-decoration:none;
+  background:var(--violet);border:1px solid rgba(196,181,253,.22);
+  transition:background .2s,border-color .2s,transform .2s;
+}
+a.card:hover{background:var(--violet-hi);border-color:var(--lilac);transform:translateY(-2px)}
+a.card:active{transform:none}
+.card .ico{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--lilac)}
+.card .ico svg{width:24px;height:24px}
+.card .txt{flex:1;min-width:0}
+.card .name{display:block;font-family:var(--head);font-weight:600;font-size:1.12rem;line-height:1.25}
+.card .sub{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
+.card .go{flex:none;width:20px;height:20px;color:var(--lilac)}
+.card.soon{background:transparent;border-style:dashed;cursor:default}
+.card.soon .name{color:var(--muted)}
 
-        /* ---------------------------------------------------- */
-        /* HEADER (TOPO) - AGORA COM LUPA E CAMPO DE PESQUISA */
-        /* ---------------------------------------------------- */
-        header {
-            background-color: var(--color-dark-green);
-            color: var(--color-text-heading);
-            padding: 15px 40px;
-            font-weight: bold;
-            font-size: 1.1em;
-            
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+.empty{display:none;text-align:center;color:var(--muted);margin:10px 0 0}
+.empty.on{display:block}
 
-            position: sticky;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-        }
+footer{position:fixed;bottom:0;left:0;right:0;z-index:50;height:34px;display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--muted);background:rgba(20,9,43,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid rgba(196,181,253,.14)}
 
-        .logo-text {
-            color: var(--color-text-light);
-        }
-        
-        /* Contém o campo de pesquisa e a lupa */
-        .search-container {
-            display: flex;
-            align-items: center;
-        }
-        
-        /* Estilo do campo de texto (invisível por padrão) */
-        #search-input {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid var(--color-text-light);
-            border-radius: 5px;
-            color: var(--color-text-light);
-            padding: 8px 12px;
-            margin-right: 10px;
-            width: 0; /* Começa invisível */
-            opacity: 0;
-            transition: width 0.3s ease, opacity 0.3s ease;
-            font-family: var(--font-body);
-        }
-
-        #search-input.visible {
-            width: 180px; /* Expande ao ficar visível */
-            opacity: 1;
-        }
-
-        .search-icon {
-            color: var(--color-text-light);
-            font-size: 1.3em;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .search-icon:hover {
-            color: var(--color-gold); 
-        }
-        
-        /* ---------------------------------------------------- */
-        /* MAIN (CONTEÚDO PRINCIPAL) */
-        /* ---------------------------------------------------- */
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 40px 20px 80px 20px;
-            gap: 25px;
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* TÍTULO H1 PRINCIPAL (Estilo Playfair Display) */
-        h1 {
-            font-family: var(--font-heading);
-            font-size: 3em;
-            color: var(--color-text-heading);
-            text-align: center;
-            margin-bottom: 5px;
-        }
-
-        /* SUBTÍTULO (Frase de destaque original) */
-        h2.atencao {
-            color: var(--color-text-light); 
-            text-align: center;
-            font-size: 1.4em;
-            font-weight: 400;
-            margin-bottom: 20px;
-            line-height: 1.4;
-        }
-
-        /* ---------------------------------------------------- */
-        /* BOTÕES */
-        /* ---------------------------------------------------- */
-        .button-list {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 25px;
-            width: 100%;
-        }
-
-        a.button {
-            display: block;
-            text-align: center;
-            background: #2E1065;
-            color: var(--color-dark-green);
-            text-decoration: none;
-            padding: 15px 25px;
-            border-radius: 8px;
-            font-size: 1.1em;
-            font-weight: 700;
-            width: 100%;
-            max-width: 350px;
-            transition: all 0.3s ease;
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5); 
-            text-shadow: none;
-        }
-
-        a.button:hover {
-            background: #48208A;
-            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.7);
-            transform: translateY(-2px);
-        }
-
-        /* ---------------------------------------------------- */
-        /* RODAPÉ */
-        /* ---------------------------------------------------- */
-        footer {
-            background-color: var(--color-dark-green);
-            color: var(--color-text-light);
-            text-align: center;
-            padding: 10px;
-            font-size: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* ---------------------------------------------------- */
-        /* RESPONSIVIDADE */
-        /* ---------------------------------------------------- */
-        @media (max-width: 500px) {
-            header {
-                padding: 15px 20px;
-            }
-            main {
-                gap: 20px;
-            }
-            #search-input.visible {
-                width: 120px; /* Menor em mobile */
-            }
-            h1 {
-                font-size: 2.5em;
-            }
-            h2.atencao {
-                font-size: 1.2em;
-            }
-            a.button {
-                font-size: 1em;
-                padding: 12px 20px;
-            }
-        }
-    </style>
+@media (max-width:420px){
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
-    <header>
-        <span class="logo-text">grow financially</span>
-        
-        <div class="search-container">
-            <input type="text" id="search-input" placeholder="Pesquisar produtos...">
-            
-            <a href="#" class="search-icon" aria-label="Pesquisar produtos" id="search-toggle">
-                <i class="fas fa-search"></i>
-            </a>
-        </div>
-    </header>
+<a class="skip" href="#produtos">Saltar para os produtos</a>
 
-    <main>
-        
-        
-        <h2 class="atencao">O primeiro passo para mudar começa aqui</h2>
+<header class="topbar"><h1>NOSKCAJ.</h1></header>
 
-        <div class="button-list" id="product-list">
-            
-            <a href="https://go.hotmart.com/P108719663B" class="button" target="_blank" rel="noopener noreferrer">Tráfego pago do zero </a>
-            
-            <a href="" class="button" target="_blank" rel="noopener noreferrer"></a>
-            <a href="" class="button" target="_blank" rel="noopener noreferrer"></a>
-        </div>
-    </main>
+<main>
+  <p class="tagline">O primeiro passo para mudar começa aqui</p>
 
-    <footer>
-        © 2025-2026 grow financially. Todos direitos reservados.
-    </footer>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="search" placeholder="Pesquisar produtos" aria-label="Pesquisar produtos" autocomplete="off">
+  </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const searchToggle = document.getElementById('search-toggle');
-            const searchInput = document.getElementById('search-input');
-            const productList = document.getElementById('product-list');
-            const buttons = productList.getElementsByClassName('button');
+  <ul class="list" id="produtos"></ul>
+  <p class="empty" id="empty" role="status">Nenhum produto encontrado.</p>
 
-            // 1. Função para MOSTRAR/ESCONDER o campo de pesquisa
-            searchToggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                searchInput.classList.toggle('visible');
-                if (searchInput.classList.contains('visible')) {
-                    searchInput.focus(); // Foca no campo para digitar
-                } else {
-                    searchInput.value = ''; // Limpa o campo ao esconder
-                    filterProducts(); // Reseta a lista de produtos
-                }
-            });
+</main>
 
-            // 2. Função para FILTRAR os botões enquanto o utilizador digita
-            searchInput.addEventListener('keyup', filterProducts);
-            
-            function filterProducts() {
-                const filter = searchInput.value.toUpperCase();
-                
-                for (let i = 0; i < buttons.length; i++) {
-                    const buttonText = buttons[i].textContent || buttons[i].innerText;
-                    
-                    if (buttonText.toUpperCase().indexOf(filter) > -1) {
-                        buttons[i].style.display = ""; // Mostra o botão
-                    } else {
-                        buttons[i].style.display = "none"; // Esconde o botão
-                    }
-                }
-            }
-        });
-    </script>
+<footer>© 2026–2027 NOSKCAJ. Todos os direitos reservados.</footer>
+
+<script>
+/* Para adicionar um produto, acrescenta uma linha aqui. */
+const PRODUCTS = [
+  { name: "Tráfego pago do zero", sub: "Ebook", url: "https://go.hotmart.com/P108719663B" },
+  { name: "Novo ebook em breve", sub: "Em preparação", url: "" }
+];
+
+const ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/></svg>';
+const ICON_GO = '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+
+const list = document.getElementById('produtos');
+const empty = document.getElementById('empty');
+const items = PRODUCTS.map(p => {
+  const li = document.createElement('li');
+  const live = Boolean(p.url);
+  const el = document.createElement(live ? 'a' : 'div');
+  el.className = 'card' + (live ? '' : ' soon');
+  if (live) { el.href = p.url; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+  el.innerHTML = '<span class="ico">' + ICON_BOOK + '</span><span class="txt"><span class="name"></span><span class="sub"></span></span>' + (live ? ICON_GO : '');
+  el.querySelector('.name').textContent = p.name;
+  el.querySelector('.sub').textContent = p.sub;
+  li.appendChild(el);
+  list.appendChild(li);
+  return { li, text: (p.name + ' ' + p.sub).toLowerCase() };
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  let shown = 0;
+  items.forEach(i => {
+    const ok = i.text.includes(q);
+    i.li.hidden = !ok;
+    if (ok) shown++;
+  });
+  empty.classList.toggle('on', shown === 0);
+});
+</script>
 </body>
 </html>
-
-
-
